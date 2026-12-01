@@ -37,4 +37,4 @@ cadastroRouter.post("/cadastro", async (req, res) =>{
     }
 });
 
-export default cadastroRouter;
+export {cadastroRouter};
