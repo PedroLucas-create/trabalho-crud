@@ -29,7 +29,7 @@ sessaoRouter.post("/adicioneSessao", (req, res)=>{
                 })
             }else{
                 res.json({
-                    resultado: "sessão inserida com sucesso"
+                    resultado: `sessão inserida com sucesso seu id é ${result.insertId}`
                 })
             }
         }
@@ -50,6 +50,34 @@ sessaoRouter.get("/mostrarsessao", (req, res)=>{
         }
         res.json({result})
         }
+    )
+})
+sessaoRouter.delete("/deleteSessao", (req, res)=>{
+    const{id}= req.body
+    conn.query(`delete from sessões where id = ${id}`,
+        (err, result)=>{
+            if(err){
+                console.log("erro ao deletar sessão")
+            }else{
+                res.json({
+                    resultado: "deletado com sucesso"
+                })
+            }
+        }
+    ) 
+})
+sessaoRouter.put("/mudarIngre", (req, res)=>{
+    const{id, hora, assentos, sala}=req.body
+    conn.query(`update sessões set hora = '${hora}', assentos = ${assentos}, sala = ${sala} where id = ${id}`,
+       (err, result)=>{
+        if(err){
+            console.log("erro ao atualizar sessao")
+        }else{
+            res.json({
+                resultado: `atualizado com sucesso: ${result}`
+            })
+        }
+       } 
     )
 })
 
