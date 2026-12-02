@@ -29,7 +29,7 @@ film.post("/catalogar", (req, res)=>{
         if (err){
             return res.json(err.message)
         }
-        res.json("Filme adicionado com sucesso")
+        res.json(`Filme ${nome} adicionado com sucesso`)
     })
 })
 
@@ -55,7 +55,7 @@ film.put("/atualizar", (req, res)=>{
 
     const update =`
     UPDATE filmes
-    SET nome = ?, classificacao = ?, dimensao = ?
+    SET nome = ?, classficao = ?, dimensao = ?
     WHERE id = ?
 `
 

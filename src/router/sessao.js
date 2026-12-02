@@ -3,7 +3,7 @@ import { conn } from "../database/conf.bd.js"
 
 const sessaoRouter = Router()
 
-sessaoRouter.post("adicioneSessao", (req, res)=>{
+sessaoRouter.post("/adicioneSessao", (req, res)=>{
     const{hora, assentos, sala} = req.body
     const regex = /^([01]\d|2[0-3]):[0-5]\d$/
 
@@ -38,4 +38,4 @@ sessaoRouter.post("adicioneSessao", (req, res)=>{
     }
 })
 
-sessaoRouter.get()
+export {sessaoRouter}
