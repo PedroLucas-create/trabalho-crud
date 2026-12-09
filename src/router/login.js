@@ -41,4 +41,4 @@ loginRouter.post("/login", async (req, res) => {
     }
 });
 
-export default loginRouter;
+export {loginRouter};
